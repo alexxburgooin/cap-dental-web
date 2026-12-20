@@ -576,7 +576,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   var PLACES_API_KEY = 'AIzaSyD1PbO3s94VuEDaiUQDWRE2W7HveBaTFHQ';
   var PLACE_ID = '';
   var PLACE_QUERY = 'Cap Dental Satelite, Av de las Fuentes 505 Interior 5, Santiago de Querétaro, Qro.';
-  var CACHE_KEY = 'cap-resenas-google-v2';
+  var CACHE_KEY = 'cap-resenas-google-v3';
   var CACHE_MS = 12 * 60 * 60 * 1000;
 
   function aplicar(rating, total) {
@@ -602,7 +602,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
         texto: textoResena(review),
         fecha: review.relativePublishTimeDescription ? String(review.relativePublishTimeDescription).trim() : ''
       };
-    }).filter(function (review) { return review.texto; });
+    }).filter(function (review) { return review.texto && review.estrellas >= 4 && review.texto.length <= 420; });
   }
 
   function mezclar(lista) {
