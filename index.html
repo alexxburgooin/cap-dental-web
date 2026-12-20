@@ -568,7 +568,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 </a>
 
 <script>
-/* Contador automático de reseñas (Google Places API).
+/* Contador y rotación automática de reseñas (Google Places API).
    Llave de navegador restringida por dominio capdentalsatelite.com.mx
    y solo a Places API. Si falta la llave o la llamada falla, la página
    conserva el texto fijo 4.8 / 91. */
@@ -576,7 +576,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   var PLACES_API_KEY = 'AIzaSyD1PbO3s94VuEDaiUQDWRE2W7HveBaTFHQ';
   var PLACE_ID = '';
   var PLACE_QUERY = 'Cap Dental Satelite, Av de las Fuentes 505 Interior 5, Santiago de Querétaro, Qro.';
-  var CACHE_KEY = 'cap-resenas-google';
+  var CACHE_KEY = 'cap-resenas-google-v2';
   var CACHE_MS = 12 * 60 * 60 * 1000;
 
   function aplicar(rating, total) {
@@ -588,9 +588,95 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     if (estrellas) estrellas.setAttribute('aria-label', r + ' de 5 estrellas');
   }
 
+  function textoResena(review) {
+    var texto = review && ((review.text && review.text.text) || (review.originalText && review.originalText.text));
+    return texto ? String(texto).trim() : '';
+  }
+
+  function normalizarResenas(reviews) {
+    if (!Array.isArray(reviews)) return [];
+    return reviews.map(function (review) {
+      return {
+        autor: review.authorAttribution && review.authorAttribution.displayName ? String(review.authorAttribution.displayName).trim() : 'Paciente de Google',
+        estrellas: Math.max(1, Math.min(5, Math.round(Number(review.rating) || 5))),
+        texto: textoResena(review),
+        fecha: review.relativePublishTimeDescription ? String(review.relativePublishTimeDescription).trim() : ''
+      };
+    }).filter(function (review) { return review.texto; });
+  }
+
+  function mezclar(lista) {
+    var copia = lista.slice();
+    for (var i = copia.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temporal = copia[i];
+      copia[i] = copia[j];
+      copia[j] = temporal;
+    }
+    return copia;
+  }
+
+  function aplicarResenas(reviews) {
+    var contenedor = document.querySelector('.resenas');
+    var disponibles = normalizarResenas(reviews);
+    if (!contenedor || !disponibles.length) return;
+
+    var elegidas = mezclar(disponibles).slice(0, 4);
+    if (elegidas.length < 4) {
+      var textos = {};
+      elegidas.forEach(function (review) { textos[review.texto] = true; });
+      contenedor.querySelectorAll('.resena').forEach(function (tarjeta) {
+        if (elegidas.length >= 4) return;
+        var texto = tarjeta.querySelector('blockquote') ? tarjeta.querySelector('blockquote').textContent.replace(/^[«"]|[»"]$/g, '').trim() : '';
+        if (!texto || textos[texto]) return;
+        var autor = tarjeta.querySelector('.autor');
+        var fecha = tarjeta.querySelector('.fecha');
+        elegidas.push({
+          autor: autor ? autor.textContent.trim() : 'Paciente de Google',
+          estrellas: 5,
+          texto: texto,
+          fecha: fecha ? fecha.textContent.trim() : ''
+        });
+        textos[texto] = true;
+      });
+    }
+
+    contenedor.textContent = '';
+    elegidas.forEach(function (review) {
+      var tarjeta = document.createElement('article');
+      tarjeta.className = 'resena';
+
+      var estrellas = document.createElement('div');
+      estrellas.className = 'estrellas';
+      estrellas.setAttribute('aria-label', review.estrellas + ' de 5 estrellas');
+      estrellas.textContent = '★'.repeat(review.estrellas) + '☆'.repeat(5 - review.estrellas);
+
+      var cita = document.createElement('blockquote');
+      cita.textContent = '«' + review.texto + '»';
+
+      var pie = document.createElement('div');
+      var autor = document.createElement('span');
+      autor.className = 'autor';
+      autor.textContent = review.autor;
+      pie.appendChild(autor);
+      if (review.fecha) {
+        pie.appendChild(document.createTextNode(' · '));
+        var fecha = document.createElement('span');
+        fecha.className = 'fecha';
+        fecha.textContent = review.fecha;
+        pie.appendChild(fecha);
+      }
+
+      tarjeta.appendChild(estrellas);
+      tarjeta.appendChild(cita);
+      tarjeta.appendChild(pie);
+      contenedor.appendChild(tarjeta);
+    });
+  }
+
   try {
     var cache = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (cache && Date.now() - cache.t < CACHE_MS) { aplicar(cache.rating, cache.total); return; }
+    if (cache && Date.now() - cache.t < CACHE_MS) { aplicar(cache.rating, cache.total); aplicarResenas(cache.reviews); return; }
   } catch (e) { /* sin caché: sigue a la llamada en vivo */ }
 
   if (!PLACES_API_KEY) return;
@@ -598,7 +684,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   var peticion;
   if (PLACE_ID) {
     peticion = fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(PLACE_ID), {
-      headers: { 'X-Goog-Api-Key': PLACES_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount' }
+      headers: { 'X-Goog-Api-Key': PLACES_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews.rating,reviews.text,reviews.originalText,reviews.relativePublishTimeDescription,reviews.authorAttribution.displayName' }
     }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); });
   } else {
     peticion = fetch('https://places.googleapis.com/v1/places:searchText', {
@@ -606,7 +692,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
       headers: {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': PLACES_API_KEY,
-        'X-Goog-FieldMask': 'places.id,places.rating,places.userRatingCount'
+        'X-Goog-FieldMask': 'places.id,places.rating,places.userRatingCount,places.reviews.rating,places.reviews.text,places.reviews.originalText,places.reviews.relativePublishTimeDescription,places.reviews.authorAttribution.displayName'
       },
       body: JSON.stringify({ textQuery: PLACE_QUERY, languageCode: 'es' })
     }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
@@ -616,10 +702,16 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   peticion.then(function (place) {
     if (!place.rating || !place.userRatingCount) return;
     aplicar(place.rating, place.userRatingCount);
+    aplicarResenas(place.reviews);
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), rating: place.rating, total: place.userRatingCount }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        t: Date.now(),
+        rating: place.rating,
+        total: place.userRatingCount,
+        reviews: Array.isArray(place.reviews) ? place.reviews : []
+      }));
     } catch (e) { /* caché opcional */ }
-  }).catch(function () { /* fallback: queda el texto fijo 4.8 / 91 */ });
+  }).catch(function () { /* fallback: quedan el contador y las 4 reseñas fijas */ });
 })();
 </script>
 
