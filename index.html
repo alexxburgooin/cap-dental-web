@@ -119,7 +119,8 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;margin-bottom:14px}
 .serv h3{font-size:1.25rem}
 .serv p{margin:0;color:var(--suave);flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--morado-claro);color:var(--morado);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem}
+.chip{background:var(--morado-claro);color:var(--morado);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:background .15s ease}
+a.chip:hover{background:#ecdcf7}
 .chip small{font-weight:600;color:#9a76b8}
 .nota{color:var(--suave);font-size:.95rem;margin-top:24px;max-width:720px}
 
@@ -212,6 +213,22 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 .video-card h3{font-size:1.18rem;margin-bottom:6px}
 .video-card p{margin:0;color:var(--suave);font-size:.96rem}
 .videos-cta{text-align:center;margin-top:30px}
+
+/* Mejoras móviles 19 dic 2026: sin flotante, hero compacto, carruseles */
+@media(max-width:699px){
+  .wa-flotante{display:none}
+  footer{padding-bottom:52px}
+  header{padding:34px 0 40px}
+  .hero{gap:16px}
+  .hero-logo{width:132px}
+  header h1{margin:14px 0 10px}
+  header .frase{margin-bottom:20px}
+  .galeria,.videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .galeria::-webkit-scrollbar,.videos::-webkit-scrollbar{display:none}
+  .galeria figure{flex:0 0 82%;scroll-snap-align:start}
+  .videos{justify-items:unset}
+  .video-card{flex:0 0 78%;max-width:300px;scroll-snap-align:start}
+}
 </style>
 </head>
 <body>
@@ -273,6 +290,53 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 
 <div class="separador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/></svg></div>
 
+<section id="servicios">
+  <div class="wrap">
+    <p class="kicker">Servicios y precios</p>
+    <h2>¿Qué te pasa? Empecemos por ahí</h2>
+    <p class="intro">Precios claros en lo que se puede cotizar sin verte. En lo demás, te lo decimos después de valorarte.</p>
+    <div class="grid dos">
+      <div class="serv">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/><path d="M13 6l-2 4h3l-2 4"/></svg></div>
+        <h3>Me duele una muela</h3>
+        <p>Primero valoramos de dónde viene el dolor; no todo dolor es urgencia ni todo se resuelve sacando la muela. Si es urgencia, la atención para quitar el dolor cuesta:</p>
+        <div class="chips"><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20me%20duele%20una%20muela%20y%20quiero%20agendar%20una%20cita." target="_blank" rel="noopener">Urgencia $700</a></div>
+      </div>
+      <div class="serv">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9c2 6 5 9 9 9s7-3 9-9"/><path d="M3 12h18"/><rect x="6" y="10.5" width="3" height="3" rx=".8"/><rect x="10.5" y="10.5" width="3" height="3" rx=".8"/><rect x="15" y="10.5" width="3" height="3" rx=".8"/></svg></div>
+        <h3>Quiero brackets</h3>
+        <p>El tiempo total depende de tu caso y te lo decimos en la valoración.</p>
+        <div class="chips"><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20brackets." target="_blank" rel="noopener">Colocación inicial $7,000</a><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20brackets." target="_blank" rel="noopener">Mensualidad $700</a></div>
+      </div>
+      <div class="serv">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
+        <h3>Necesito limpieza</h3>
+        <p>Precio normal $1,200. En noviembre y diciembre 2026:</p>
+        <div class="chips"><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20quiero%20agendar%20la%20limpieza%20en%20promo%20de%20%24800." target="_blank" rel="noopener">$800</a><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20quiero%20agendar%20la%20limpieza%20en%20promo%20para%20dos%20personas." target="_blank" rel="noopener">$720 <small>con acompañante</small></a></div>
+      </div>
+      <div class="serv">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/><path d="M9 5l2 3-2 2 3 3"/></svg></div>
+        <h3>Se me rompió o se me cayó algo</h3>
+        <p>Si se te desprendió una corona o se te rompió un diente, escríbenos y lo valoramos; el costo final depende de qué se haya dañado.</p>
+        <div class="chips"><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20se%20me%20rompi%C3%B3%20o%20se%20me%20cay%C3%B3%20algo%20y%20quiero%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">Resina $900</a></div>
+      </div>
+      <div class="serv">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
+        <h3>Quiero blanqueamiento</h3>
+        <p>Antes revisamos que tus dientes y encías estén sanos para hacerlo.</p>
+        <div class="chips"><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20blanqueamiento." target="_blank" rel="noopener">Blanqueamiento $3,500</a></div>
+      </div>
+      <div class="serv">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div>
+        <h3>Aprieto los dientes / quiero selladores</h3>
+        <p>Los selladores son una opción sencilla para prevenir caries, sobre todo en niños.</p>
+        <div class="chips"><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20aprieto%20los%20dientes%20y%20quiero%20informaci%C3%B3n%20sobre%20la%20guarda%20dental." target="_blank" rel="noopener">Guarda dental $1,000</a><a class="chip" href="https://wa.me/524426384128?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20selladores." target="_blank" rel="noopener">Selladores $700</a></div>
+      </div>
+    </div>
+    <p class="nota">Hay tratamientos cuyo precio depende del caso (coronas, muelas del juicio, puentes). En esos no te damos un número al aire: te lo decimos después de valorarte, con las opciones claras.</p>
+  </div>
+</section>
+
 <section id="equipo">
   <div class="wrap">
     <p class="kicker">Nuestro equipo</p>
@@ -306,7 +370,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 </section>
 
 
-<section class="alt">
+<section class="alt" id="galeria">
   <div class="wrap">
     <p class="kicker">Conócenos</p>
     <h2>Así es CAP por dentro</h2>
@@ -355,52 +419,6 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <p class="kicker">Servicios y precios</p>
-    <h2>¿Qué te pasa? Empecemos por ahí</h2>
-    <p class="intro">Precios claros en lo que se puede cotizar sin verte. En lo demás, te lo decimos después de valorarte.</p>
-    <div class="grid dos">
-      <div class="serv">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/><path d="M13 6l-2 4h3l-2 4"/></svg></div>
-        <h3>Me duele una muela</h3>
-        <p>Primero valoramos de dónde viene el dolor; no todo dolor es urgencia ni todo se resuelve sacando la muela. Si es urgencia, la atención para quitar el dolor cuesta:</p>
-        <div class="chips"><span class="chip">Urgencia $700</span></div>
-      </div>
-      <div class="serv">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9c2 6 5 9 9 9s7-3 9-9"/><path d="M3 12h18"/><rect x="6" y="10.5" width="3" height="3" rx=".8"/><rect x="10.5" y="10.5" width="3" height="3" rx=".8"/><rect x="15" y="10.5" width="3" height="3" rx=".8"/></svg></div>
-        <h3>Quiero brackets</h3>
-        <p>El tiempo total depende de tu caso y te lo decimos en la valoración.</p>
-        <div class="chips"><span class="chip">Colocación inicial $7,000</span><span class="chip">Mensualidad $700</span></div>
-      </div>
-      <div class="serv">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
-        <h3>Necesito limpieza</h3>
-        <p>Precio normal $1,200. En noviembre y diciembre 2026:</p>
-        <div class="chips"><span class="chip">$800</span><span class="chip">$720 <small>con acompañante</small></span></div>
-      </div>
-      <div class="serv">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/><path d="M9 5l2 3-2 2 3 3"/></svg></div>
-        <h3>Se me rompió o se me cayó algo</h3>
-        <p>Si se te desprendió una corona o se te rompió un diente, escríbenos y lo valoramos; el costo final depende de qué se haya dañado.</p>
-        <div class="chips"><span class="chip">Resina $900</span></div>
-      </div>
-      <div class="serv">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
-        <h3>Quiero blanqueamiento</h3>
-        <p>Antes revisamos que tus dientes y encías estén sanos para hacerlo.</p>
-        <div class="chips"><span class="chip">Blanqueamiento $3,500</span></div>
-      </div>
-      <div class="serv">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div>
-        <h3>Aprieto los dientes / quiero selladores</h3>
-        <p>Los selladores son una opción sencilla para prevenir caries, sobre todo en niños.</p>
-        <div class="chips"><span class="chip">Guarda dental $1,000</span><span class="chip">Selladores $700</span></div>
-      </div>
-    </div>
-    <p class="nota">Hay tratamientos cuyo precio depende del caso (coronas, muelas del juicio, puentes). En esos no te damos un número al aire: te lo decimos después de valorarte, con las opciones claras.</p>
-  </div>
-</section>
 
 <section>
   <div class="wrap">
@@ -412,7 +430,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
       <li><span class="num">2</span><strong>La valoración dura unos 60 minutos.</strong> Llega 10 minutos antes para registrarte con calma.</li>
       <li><span class="num">3</span><strong>Trae una identificación</strong> y, si tienes radiografías o estudios recientes, tráelos también.</li>
       <li><span class="num">4</span><strong>Te explicamos qué tienes y qué opciones hay</strong>, con precios, antes de hacer cualquier tratamiento.</li>
-      <li><span class="num">5</span><strong>Pagos:</strong> aceptamos tarjetas con terminal Clip, sin comisión. Facturamos si lo necesitas.</li>
+      <li><span class="num">5</span><strong>Pagos:</strong> aceptamos pago con tarjeta, sin comisión. Facturamos si lo necesitas.</li>
     </ol>
   </div>
 </section>
@@ -487,7 +505,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     </details>
     <details>
       <summary>¿Aceptan tarjeta? ¿Facturan?</summary>
-      <p>Sí: tarjetas con terminal Clip, sin comisión, y facturamos si lo necesitas. No pedimos anticipo para agendar.</p>
+      <p>Sí: aceptamos pago con tarjeta, sin comisión, y facturamos si lo necesitas. No pedimos anticipo para agendar.</p>
     </details>
   </div>
 </section>
