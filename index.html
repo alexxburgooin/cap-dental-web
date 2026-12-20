@@ -257,7 +257,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     <div class="hero-texto">
       <span class="eyebrow">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/></svg>
-        ⭐ 4.8 en Google · 91 reseñas
+        ⭐ <span data-rating>4.8</span> en Google · <span data-total-resenas>91</span> reseñas
       </span>
       <h1>Tu dentista de confianza<br><span class="acento">en Satélite.</span></h1>
       <p class="frase">Sin prisas y sin venderte de más.</p>
@@ -445,10 +445,10 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     <p class="kicker">Pacientes reales</p>
     <h2>Reseñas de pacientes</h2>
     <div class="rating">
-      <span class="num">4.8</span>
+      <span class="num" data-rating>4.8</span>
       <div>
         <div class="estrellas" aria-label="4.8 de 5 estrellas">★★★★★</div>
-        <p><strong>91 opiniones en Google</strong> de pacientes reales. Puedes leerlas o dejar la tuya en nuestra ficha.</p>
+        <p><strong><span data-total-resenas>91</span> opiniones en Google</strong> de pacientes reales. Puedes leerlas o dejar la tuya en nuestra ficha.</p>
       </div>
     </div>
     <div class="resenas">
@@ -473,7 +473,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
         <div><span class="autor">LORENA PEREZ</span> · <span class="fecha">hace un mes</span></div>
       </article>
     </div>
-    <p class="nota-resenas">Reseñas tomadas de nuestra ficha de Google. Ahí puedes leer las 91 opiniones completas.</p>
+    <p class="nota-resenas">Reseñas tomadas de nuestra ficha de Google. Ahí puedes leer las <span data-total-resenas>91</span> opiniones completas.</p>
     <a class="btn maps" href="https://maps.app.goo.gl/iEkYVGtvjtWUa6217?g_st=ic">Ver todas las reseñas en Google Maps</a>
   </div>
 </section>
@@ -566,6 +566,62 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
   WhatsApp
 </a>
+
+<script>
+/* Contador automático de reseñas (Google Places API).
+   Llave de navegador restringida por dominio capdentalsatelite.com.mx
+   y solo a Places API. Si falta la llave o la llamada falla, la página
+   conserva el texto fijo 4.8 / 91. */
+(function () {
+  var PLACES_API_KEY = 'AIzaSyD1PbO3s94VuEDaiUQDWRE2W7HveBaTFHQ';
+  var PLACE_ID = '';
+  var PLACE_QUERY = 'Cap Dental Satelite, Av de las Fuentes 505 Interior 5, Santiago de Querétaro, Qro.';
+  var CACHE_KEY = 'cap-resenas-google';
+  var CACHE_MS = 12 * 60 * 60 * 1000;
+
+  function aplicar(rating, total) {
+    if (!rating || !total) return;
+    var r = Number(rating).toFixed(1);
+    document.querySelectorAll('[data-rating]').forEach(function (el) { el.textContent = r; });
+    document.querySelectorAll('[data-total-resenas]').forEach(function (el) { el.textContent = total; });
+    var estrellas = document.querySelector('.rating .estrellas');
+    if (estrellas) estrellas.setAttribute('aria-label', r + ' de 5 estrellas');
+  }
+
+  try {
+    var cache = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cache && Date.now() - cache.t < CACHE_MS) { aplicar(cache.rating, cache.total); return; }
+  } catch (e) { /* sin caché: sigue a la llamada en vivo */ }
+
+  if (!PLACES_API_KEY) return;
+
+  var peticion;
+  if (PLACE_ID) {
+    peticion = fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(PLACE_ID), {
+      headers: { 'X-Goog-Api-Key': PLACES_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount' }
+    }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); });
+  } else {
+    peticion = fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': PLACES_API_KEY,
+        'X-Goog-FieldMask': 'places.id,places.rating,places.userRatingCount'
+      },
+      body: JSON.stringify({ textQuery: PLACE_QUERY, languageCode: 'es' })
+    }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (data) { return (data.places && data.places[0]) || {}; });
+  }
+
+  peticion.then(function (place) {
+    if (!place.rating || !place.userRatingCount) return;
+    aplicar(place.rating, place.userRatingCount);
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), rating: place.rating, total: place.userRatingCount }));
+    } catch (e) { /* caché opcional */ }
+  }).catch(function () { /* fallback: queda el texto fijo 4.8 / 91 */ });
+})();
+</script>
 
 </body>
 </html>
