@@ -19,14 +19,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://capdentalsatelite.com.mx/og-logo.jpg">
+<link rel="canonical" href="https://capdentalsatelite.com.mx/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"CAP Dental Satélite","url":"https://capdentalsatelite.com.mx/","logo":"https://capdentalsatelite.com.mx/og-logo.jpg","image":"https://capdentalsatelite.com.mx/og-logo.jpg","telephone":"+52 442 638 4128","email":"capdental.fuentes@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Av. de las Fuentes 505, Interior 5, Santa Ana","postalCode":"76110","addressLocality":"Santiago de Querétaro","addressRegion":"Querétaro","addressCountry":"MX"},"sameAs":["https://www.instagram.com/capdentalsatelite/","https://www.facebook.com/profile.php?id=61597331365877"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"16:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"15:00"}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --azul:#3d8bc2; --azul-claro:#e8f3fb; --morado:#7c3fa0; --morado-claro:#f6eefb;
+  --azul:#2b6ea3; --azul-claro:#e8f3fb; --morado:#7c3fa0; --morado-claro:#f6eefb;
   --tinta:#22304a; --suave:#5c6b82; --fondo:#fcfdff; --borde:#e3ecf6;
-  --wa:#1faa55; --wa-oscuro:#14753a; --sombra:0 10px 30px rgba(61,90,140,.10);
+  --wa:#14753a; --wa-oscuro:#0f5c2e; --sombra:0 10px 30px rgba(61,90,140,.10);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -91,7 +95,7 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;margin-bottom:14px}
 .separador svg{width:22px;height:22px}
 
 /* Promo */
-.promo{background:linear-gradient(120deg,#4a93c9,#8a4fb5);color:#fff;border-radius:28px;padding:38px 34px;display:grid;gap:22px;box-shadow:0 18px 40px rgba(124,63,160,.25)}
+.promo{background:linear-gradient(120deg,#2b6ea3,#6d3391);color:#fff;border-radius:28px;padding:38px 34px;display:grid;gap:22px;box-shadow:0 18px 40px rgba(124,63,160,.25)}
 @media(min-width:820px){.promo{grid-template-columns:1.2fr .8fr;align-items:center;padding:46px 52px}}
 .promo h2{color:#fff;margin-bottom:8px}
 .promo p{margin:0;color:#f0e8fa}
@@ -112,7 +116,7 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;margin-bottom:14px}
 .doc h3{font-size:1.28rem;margin-bottom:6px}
 .doc .esp{color:var(--morado);font-weight:800;font-size:.95rem;margin:0 0 12px}
 .doc p{margin:0 0 10px;color:var(--suave)}
-.doc .cedula{font-size:.88rem;color:#93a3b8;margin:0}
+.doc .cedula{font-size:.88rem;color:#5c6b82;margin:0}
 .doc .cedula-scan{display:inline-block;margin-top:14px;line-height:0}
 .doc .cedula-scan img{width:92px;height:auto;border-radius:8px;border:1px solid var(--borde);box-shadow:0 8px 20px rgba(36,48,74,.14)}
 
@@ -124,9 +128,9 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;margin-bottom:14px}
 .serv p{margin:0;color:var(--suave);flex:1}
 @media(min-width:700px){.serv.ancha{grid-column:1/-1}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--morado-claro);color:var(--morado);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:background .15s ease}
+.chip{background:var(--morado-claro);color:var(--morado);font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:background .15s ease}
 a.chip:hover{background:#ecdcf7}
-.chip small{font-weight:600;color:#9a76b8}
+.chip small{font-weight:600;color:#7c3fa0}
 .nota{color:var(--suave);font-size:.95rem;margin-top:24px;max-width:720px}
 
 /* Pasos */
@@ -170,7 +174,7 @@ footer{background:#22304a;color:#c9d6ea;padding:52px 0 110px;font-size:.98rem}
 footer .marca{display:flex;align-items:center;gap:18px;margin-bottom:22px}
 footer .marca img{width:105px;height:auto}
 footer .marca strong{font-family:"Quicksand",sans-serif;color:#fff;font-size:1.25rem}
-footer a{color:#9fd0f5}
+footer a{color:#9fd0f5;display:inline-block;padding:6px 0}
 footer p{margin:0 0 14px}
 
 /* Botón flotante WhatsApp (móvil) */
@@ -179,8 +183,8 @@ footer p{margin:0 0 14px}
 @media(min-width:700px){.wa-flotante{display:none}}
 
 /* Opción C: foto de fondo a todo lo ancho (muestra) con capa clara */
-header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96) 0%,rgba(250,245,253,.88) 48%,rgba(246,238,251,.55) 100%),url('fotos/hero-consultorio.jpg') center right/cover no-repeat;padding:72px 0 84px}
-@media(max-width:819px){header{background:linear-gradient(180deg,rgba(242,248,253,.95) 0%,rgba(250,245,253,.88) 55%,rgba(246,238,251,.72) 100%),url('fotos/hero-consultorio.jpg') center/cover no-repeat}}
+header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96) 0%,rgba(250,245,253,.88) 48%,rgba(246,238,251,.55) 100%),url('fotos/hero-consultorio.webp') center right/cover no-repeat;padding:72px 0 84px}
+@media(max-width:819px){header{background:linear-gradient(180deg,rgba(242,248,253,.95) 0%,rgba(250,245,253,.88) 55%,rgba(246,238,251,.72) 100%),url('fotos/hero-consultorio.webp') center/cover no-repeat}}
 .foto-hero{display:none}
 .hero{grid-template-areas:"logo" "texto"}
 .hero-logo{width:190px}
@@ -205,7 +209,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 .resena .estrellas{color:#f5a623;font-size:1.15rem;letter-spacing:2px}
 .resena blockquote{margin:0;color:var(--suave);flex:1}
 .resena .autor{font-family:"Quicksand",sans-serif;font-weight:700;color:var(--tinta)}
-.resena .fecha{color:#93a3b8;font-size:.9rem;font-weight:600}
+.resena .fecha{color:#5c6b82;font-size:.9rem;font-weight:600}
 .nota-resenas{color:var(--suave);font-size:.95rem;margin:0 0 22px}
 @media(min-width:900px){.galeria{grid-template-columns:repeat(3,1fr)}.galeria img,.galeria video{height:240px}}
 
@@ -237,13 +241,14 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
   .videos{justify-items:unset}
   .video-card{flex:0 0 78%;max-width:300px;scroll-snap-align:start}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <img class="marca-logo" src="favicon-192.png?v=3" alt="" aria-hidden="true">
+    <img class="marca-logo" src="favicon-192.png?v=3" width="192" height="192" alt="" aria-hidden="true">
     <div class="marca">CAP Dental Satélite<small>Satélite, Querétaro</small></div>
     <a class="btn wa chico" href="https://wa.me/524426384128">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
@@ -254,7 +259,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 
 <header>
   <div class="wrap hero">
-    <img class="hero-logo" src="logo-sin-fondo.png" alt="Logo de CAP Dental Satélite">
+    <img class="hero-logo" src="logo-sin-fondo.webp" width="512" height="582" alt="Logo de CAP Dental Satélite">
     <div class="hero-texto">
       <span class="eyebrow">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2C9.6 2.2 8.3 3 6.6 3 4.1 3 2.8 4.9 2.8 7.4c0 3.7 1.4 4.7 1.9 7.6.4 2.3.8 6.2 2.4 6.2 1.8 0 1.5-4.3 4.9-4.3s3.1 4.3 4.9 4.3c1.6 0 2-3.9 2.4-6.2.5-2.9 1.9-3.9 1.9-7.6C21.2 4.9 19.9 3 17.4 3c-1.7 0-3-.8-5.4-.8z"/></svg>
@@ -354,22 +359,22 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     <p class="intro">Tres doctores, cada uno con su especialidad.</p>
     <div class="grid tres">
       <div class="doc">
-        <div class="foto real"><img src="fotos/dr-guillermo-retrato.jpg" alt="Dr. Guillermo Burgoin Muñoz" loading="lazy"></div>
+        <div class="foto real"><img src="fotos/dr-guillermo-retrato.jpg" width="600" height="600" alt="Dr. Guillermo Burgoin Muñoz" loading="lazy"></div>
         <h3>Dr. Guillermo Burgoin Muñoz</h3>
         <p class="esp">Odontología integral, ortodoncia, cirugía de muelas del juicio, prótesis y blanqueamiento.</p>
         <p>Es el dueño del consultorio y el que revisa los casos completos, de principio a fin.</p>
         <p class="cedula">Cédula profesional: 4642031.</p>
-        <a class="cedula-scan" href="fotos/cedula-guillermo-frente.jpg" target="_blank" rel="noopener" aria-label="Ver cédula profesional escaneada del Dr. Guillermo Burgoin Muñoz"><img src="fotos/cedula-guillermo-frente.jpg" alt="Cédula profesional del Dr. Guillermo Burgoin Muñoz, con CURP cubierto" loading="lazy"></a>
+        <a class="cedula-scan" href="fotos/cedula-guillermo-frente.jpg" target="_blank" rel="noopener" aria-label="Ver cédula profesional escaneada del Dr. Guillermo Burgoin Muñoz"><img src="fotos/cedula-guillermo-frente.jpg" width="900" height="1368" alt="Cédula profesional del Dr. Guillermo Burgoin Muñoz, con CURP cubierto" loading="lazy"></a>
       </div>
       <div class="doc">
-        <div class="foto real"><img src="fotos/dra-alejandra-retrato.jpg" alt="Dra. Alejandra Vargas Barragán" loading="lazy"></div>
+        <div class="foto real"><img src="fotos/dra-alejandra-retrato.jpg" width="600" height="600" alt="Dra. Alejandra Vargas Barragán" loading="lazy"></div>
         <h3>Dra. Alejandra Vargas Barragán</h3>
         <p class="esp">Endodoncia, urgencias de dolor y atención de niños de cualquier edad.</p>
         <p>Si te duele una muela y no sabes si es urgencia, ella es quien lo valora.</p>
         <p class="cedula">Cédula de especialidad en Endodoncia: 13896409.</p>
       </div>
       <div class="doc">
-        <div class="foto real"><img src="fotos/dra-thelma-retrato.jpg" alt="Dra. Thelma Abigail Dominguez Dolores" loading="lazy"></div>
+        <div class="foto real"><img src="fotos/dra-thelma-retrato.jpg" width="600" height="600" alt="Dra. Thelma Abigail Dominguez Dolores" loading="lazy"></div>
         <h3>Dra. Thelma Abigail Dominguez Dolores</h3>
         <p class="esp">Odontología general, limpiezas y atención de niños desde los 6 años.</p>
         <p>Paciente y clara al explicar: te dice qué tienes y qué sigue, sin prisas.</p>
@@ -386,12 +391,12 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     <h2>Así es CAP por dentro</h2>
     <p class="intro">Así se ve el consultorio por dentro, en fotos y video.</p>
     <div class="galeria">
-      <figure><img src="fotos/dra-alejandra-endodoncia.jpg" alt="Dra. Alejandra atendiendo a un paciente en CAP Dental Satélite" loading="lazy" style="object-position:42% 45%"><figcaption>Endodoncia con la Dra. Alejandra</figcaption></figure>
-      <figure><img src="fotos/sillon-consultorio.jpg" alt="Cubículo con sillón dental en CAP Dental Satélite" loading="lazy"><figcaption>Nuestros cubículos de atención</figcaption></figure>
-      <figure><img src="fotos/adolfo-dr-guillermo.jpg" alt="Paciente junto al Dr. Guillermo en CAP Dental Satélite" loading="lazy" style="object-position:50% 22%"><figcaption>Paciente y doctor, en confianza</figcaption></figure>
-      <figure><video src="fotos/recorrido-consultorio.mp4" poster="fotos/recorrido-consultorio-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video recorriendo un cubículo de CAP Dental Satélite"></video><figcaption>Recorre el consultorio</figcaption></figure>
-      <figure><img src="fotos/hero-consultorio.jpg" alt="Sillón dental de CAP Dental Satélite" loading="lazy"><figcaption>Listo para atenderte</figcaption></figure>
-      <figure><img src="fotos/equipo-endodoncia.jpg" alt="Equipo de endodoncia de CAP Dental Satélite" loading="lazy"><figcaption>Equipo especializado de endodoncia</figcaption></figure>
+      <figure><img src="fotos/dra-alejandra-endodoncia.webp" width="900" height="506" alt="Dra. Alejandra atendiendo a un paciente en CAP Dental Satélite" loading="lazy" style="object-position:42% 45%"><figcaption>Endodoncia con la Dra. Alejandra</figcaption></figure>
+      <figure><img src="fotos/sillon-consultorio.webp" width="900" height="761" alt="Cubículo con sillón dental en CAP Dental Satélite" loading="lazy"><figcaption>Nuestros cubículos de atención</figcaption></figure>
+      <figure><img src="fotos/adolfo-dr-guillermo.webp" width="900" height="1599" alt="Paciente junto al Dr. Guillermo en CAP Dental Satélite" loading="lazy" style="object-position:50% 22%"><figcaption>Paciente y doctor, en confianza</figcaption></figure>
+      <figure><video id="recorrido" src="fotos/recorrido-consultorio.mp4" poster="fotos/recorrido-consultorio-poster.jpg" muted loop playsinline preload="none" aria-label="Video recorriendo un cubículo de CAP Dental Satélite"></video><figcaption>Recorre el consultorio</figcaption></figure>
+      <figure><img src="fotos/hero-consultorio.webp" width="1440" height="810" alt="Sillón dental de CAP Dental Satélite" loading="lazy"><figcaption>Listo para atenderte</figcaption></figure>
+      <figure><img src="fotos/equipo-endodoncia.webp" width="900" height="657" alt="Equipo de endodoncia de CAP Dental Satélite" loading="lazy"><figcaption>Equipo especializado de endodoncia</figcaption></figure>
     </div>
   </div>
 </section>
@@ -541,8 +546,8 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
     <p class="kicker">Comunidad CAP</p>
     <h2>Síguenos</h2>
     <p class="intro">En Instagram estamos como <a href="https://www.instagram.com/capdentalsatelite/">@capdentalsatelite</a> y en <a href="https://www.facebook.com/profile.php?id=61597331365877">Facebook</a>.</p>
-    <p>Y próximamente: <strong>La Muelanovela</strong>, nuestra microserie animada. Molarito, Katy Candy y Juicio Iglesias ya están en producción.</p>
-    <a class="teaser" href="https://www.instagram.com/capdentalsatelite" target="_blank" rel="noopener" aria-label="Ver La Muelanovela en Instagram, @capdentalsatelite"><img src="fotos/muelanovela-teaser.jpg" alt="Teaser de La Muelanovela, Temporada 1: Esmalte Roto, próximamente" loading="lazy"></a>
+    <p>Próximamente: <strong>La Muelanovela</strong>, nuestro microdrama de ficción. Síguenos para ver el estreno.</p>
+    <a class="teaser" href="https://www.instagram.com/capdentalsatelite" target="_blank" rel="noopener" aria-label="Ver La Muelanovela en Instagram, @capdentalsatelite"><img src="fotos/muelanovela-poster.webp" width="1280" height="720" alt="Póster de La Muelanovela, microdrama de ficción, próximamente" loading="lazy"></a>
   </div>
 </section>
 
@@ -558,7 +563,7 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 <footer>
   <div class="wrap">
     <div class="marca">
-      <img src="logo-sin-fondo.png" alt="Logo de CAP Dental Satélite">
+      <img src="logo-sin-fondo.webp" width="512" height="582" alt="Logo de CAP Dental Satélite">
       <strong>CAP Dental Satélite</strong>
     </div>
     <p>Av. de las Fuentes 505, Interior 5, Santa Ana, 76110 Santiago de Querétaro, Qro.<br>
@@ -722,5 +727,10 @@ header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96)
 })();
 </script>
 
+<script>
+(function(){var v=document.getElementById('recorrido');if(!v)return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return;}
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.35}).observe(v);})();
+</script>
 </body>
 </html>
