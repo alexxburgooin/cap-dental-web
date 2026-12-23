@@ -3441,15 +3441,15 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
    Festivos se distingue solo con tipografia (sin pastilla):
    lila claro en negrita sobre la franja oscura, legible en
    claro y oscuro, con separadores ✦ a ambos lados. */
-.marquee{--mq-dur:59s}
-.marquee .track{animation-duration:var(--mq-dur)}
-.marquee .mq-festivo{font-family:"Bricolage Grotesque",Inter,sans-serif;color:#e2c6ff;font-weight:700;letter-spacing:.01em}
-.marquee .mq-festivo .mq-fecha{color:#fff;font-weight:800}
+.marquee{--mq-dur:59s;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.marquee .track{animation-duration:var(--mq-dur);font-size:17px;line-height:1.35}
+.marquee .mq-festivo{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:1em;line-height:1.35;font-optical-sizing:auto;color:#e2c6ff;font-weight:700;letter-spacing:.01em}
+.marquee .mq-festivo .mq-fecha{color:#fff;font-weight:800;font-size:1em}
 .marquee .mq-festivo::before{content:"✦";color:#ffd9f2;font-size:.85em;margin-right:48px}
-.marquee .mq-festivo strong{font-weight:900;color:#f2e2ff}
+.marquee .mq-festivo strong{font-weight:900;color:#f2e2ff;font-size:1em}
 .marquee .mq-sep{color:#ffd9f2;font-size:.85em}
-.mq-static .mq-festivo-chip{background:none;border-color:transparent;font-family:"Bricolage Grotesque",Inter,sans-serif;color:#e2c6ff;font-weight:700;letter-spacing:.01em}
-.mq-static .mq-fecha{color:#fff;font-weight:800}
+.mq-static .mq-festivo-chip{background:none;border-color:transparent;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:1em;line-height:1.35;font-optical-sizing:auto;color:#e2c6ff;font-weight:700;letter-spacing:.01em}
+.mq-static .mq-fecha{color:#fff;font-weight:800;font-size:1em}
 </style>
 <script>(function(){if(new Date()<new Date('2027-01-02T00:00:00-06:00'))return;document.querySelectorAll('.mq-festivo,.mq-festivo-chip,.mq-sep').forEach(function(e){e.remove();});var b=document.getElementById('marqueeBar');if(b)b.style.setProperty('--mq-dur','28s');})();</script>
 <div class="topbar">
@@ -4284,19 +4284,31 @@ requestAnimationFrame(function(){requestAnimationFrame(function(){sec.classList.
 var HORARIOS={0:[],1:[[600,1200]],2:[[600,840]],3:[[600,1020]],
 4:[[600,840],[960,1140]],5:[[600,840],[960,1140]],6:[[600,900]]};
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio',
+'agosto','septiembre','octubre','noviembre','diciembre'];
+/* Cierre por festivos: 23-27 dic 2026, 31 dic 2026 y 1 ene 2027.
+   El 28, 29 y 30 de diciembre abre en horario normal. */
+var CIERRES={'2026-12-23':1,'2026-12-24':1,'2026-12-25':1,
+'2026-12-26':1,'2026-12-27':1,'2026-12-31':1,'2027-01-01':1};
+function isoFecha(y,m,d){return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;}
 var estado=document.getElementById('estadoHorario');
 var horaQro=document.getElementById('horaQro');
 function fmt(min){var h=Math.floor(min/60),m=min%60;
 return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
 function ahoraQro(){
 var partes=new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',
-weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-var mapa={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},dia=0,hora=0,min=0;
+weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',
+hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+var mapa={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},dia=0,hora=0,min=0,
+anio=0,mes=0,fechaDia=0;
 partes.forEach(function(p){
 if(p.type==='weekday')dia=mapa[p.value];
+else if(p.type==='year')anio=parseInt(p.value,10);
+else if(p.type==='month')mes=parseInt(p.value,10);
+else if(p.type==='day')fechaDia=parseInt(p.value,10);
 else if(p.type==='hour')hora=parseInt(p.value,10)%24;
 else if(p.type==='minute')min=parseInt(p.value,10);});
-return{dia:dia,minutos:hora*60+min};}
+return{dia:dia,minutos:hora*60+min,anio:anio,mes:mes,fechaDia:fechaDia};}
 function actualizar(){
 var ahora=ahoraQro(),dia=ahora.dia,min=ahora.minutos;
 sec.querySelectorAll('.horarios-lista li').forEach(function(li){
@@ -4306,10 +4318,22 @@ var chip=li.querySelector('.hoy-chip');
 if(esHoy&&!chip){chip=document.createElement('span');chip.className='hoy-chip';
 chip.textContent='Hoy';li.querySelector('.dia').appendChild(chip);}
 else if(!esHoy&&chip){chip.remove();}});
-var intervalos=HORARIOS[dia],abierto=null,siguienteHoy=null;
+var hoyIso=isoFecha(ahora.anio,ahora.mes,ahora.fechaDia);
+var esFestivo=!!CIERRES[hoyIso];
+var intervalos=esFestivo?[]:HORARIOS[dia],abierto=null,siguienteHoy=null;
 intervalos.forEach(function(iv){
 if(min>=iv[0]&&min<iv[1])abierto=iv;
 else if(min<iv[0]&&!siguienteHoy)siguienteHoy=iv;});
+/* Proxima apertura real: salta domingos y cierres por festivos. */
+function proximaApertura(){
+for(var k=1;k<=14;k++){
+var f=new Date(Date.UTC(ahora.anio,ahora.mes-1,ahora.fechaDia+k));
+var iso=isoFecha(f.getUTCFullYear(),f.getUTCMonth()+1,f.getUTCDate());
+var d=f.getUTCDay();
+if(!CIERRES[iso]&&HORARIOS[d].length){
+return{k:k,dia:d,diaMes:f.getUTCDate(),mes:f.getUTCMonth(),
+hora:HORARIOS[d][0][0]};}}
+return null;}
 var texto,detalle;
 if(abierto){
 texto='Abierto ahora';
@@ -4317,12 +4341,17 @@ var despues=null;
 intervalos.forEach(function(iv){if(iv[0]>min&&!despues)despues=iv;});
 detalle=despues?'· Pausa a las '+fmt(abierto[1])+' · reabre a las '+fmt(despues[0])
 :'· Cierra hoy a las '+fmt(abierto[1]);
+}else if(esFestivo){
+texto='Cerrado por festivos';
+var proxF=proximaApertura();
+if(proxF){detalle='· Abrimos el '+proxF.diaMes+' de '+MESES[proxF.mes];}
 }else{
 texto='Cerrado';
 if(siguienteHoy){detalle='· Abre hoy a las '+fmt(siguienteHoy[0]);}
-else{for(var k=1;k<=7;k++){var d=(dia+k)%7;
-if(HORARIOS[d].length){detalle='· Abre '+(k===1?'mañana':'el '+DIAS[d])+
-' a las '+fmt(HORARIOS[d][0][0]);break;}}}}
+else{var prox=proximaApertura();
+if(prox){detalle='· Abre '+(prox.k===1?'mañana':
+(prox.k>2?'el '+prox.diaMes+' de '+MESES[prox.mes]:'el '+DIAS[prox.dia]))+
+' a las '+fmt(prox.hora);}}}
 estado.classList.toggle('abierto',!!abierto);
 estado.classList.toggle('cerrado',!abierto);
 estado.querySelector('.estado-texto').textContent=texto;
