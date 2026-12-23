@@ -3435,18 +3435,19 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
 <style>
 /* Un solo ticker (23 dic): festivos y promo alternan en la misma
    pista, una direccion y la velocidad del ticker de siempre
-   (~46px/s; la pista crecio, la duracion sube a 57s). El 2 ene
+   (~46px/s; la pista crecio, la duracion sube a 58s). El 2 ene
    2027 el script retira solo el mensaje festivo y la duracion
-   vuelve a 28s, sin hueco: las dos mitades quedan identicas. */
-.marquee{--mq-dur:57s}
+   vuelve a 28s, sin hueco: las dos mitades quedan identicas.
+   Festivos se distingue solo con tipografia (sin pastilla):
+   lila claro en negrita sobre la franja oscura, legible en
+   claro y oscuro, con separadores ✦ a ambos lados. */
+.marquee{--mq-dur:58s}
 .marquee .track{animation-duration:var(--mq-dur)}
-.marquee .mq-festivo{display:inline-flex;align-items:center;gap:8px;
-  padding:6px 16px;border-radius:999px;
-  background:linear-gradient(120deg,rgba(167,90,214,.55),rgba(63,140,205,.55));
-  border:1px solid rgba(255,255,255,.35);font-weight:700}
-.marquee .mq-festivo strong{font-weight:900}
+.marquee .mq-festivo{color:#e2c6ff;font-weight:800;letter-spacing:.01em}
+.marquee .mq-festivo::before{content:"✦";color:#ffd9f2;font-size:.85em;margin-right:48px}
+.marquee .mq-festivo strong{font-weight:900;color:#f2e2ff}
 .marquee .mq-sep{color:#ffd9f2;font-size:.85em}
-.mq-static .mq-festivo-chip{background:linear-gradient(120deg,rgba(167,90,214,.55),rgba(63,140,205,.55));border-color:rgba(255,255,255,.35)}
+.mq-static .mq-festivo-chip{background:none;border-color:transparent;color:#e2c6ff;font-weight:800;letter-spacing:.01em}
 </style>
 <script>(function(){if(new Date()<new Date('2027-01-02T00:00:00-06:00'))return;document.querySelectorAll('.mq-festivo,.mq-festivo-chip,.mq-sep').forEach(function(e){e.remove();});var b=document.getElementById('marqueeBar');if(b)b.style.setProperty('--mq-dur','28s');})();</script>
 <div class="topbar">
