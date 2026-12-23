@@ -3,13 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>
-(function(){var t=null;try{t=localStorage.getItem('cap-dental-tema');}catch(e){}
-if(t!=='claro'&&t!=='oscuro'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';}
-var r=document.documentElement;r.setAttribute('data-theme',t);
-r.style.colorScheme=t==='oscuro'?'dark':'light';
-r.style.background=t==='oscuro'?'#060b22':'#ffffff';})();
+(function(){var r=document.documentElement;r.setAttribute('data-theme','claro');
+r.style.colorScheme='light';r.style.background='#ffffff';})();
 </script>
 <title>CAP Dental Satélite | Consultorio dental en Satélite, Querétaro</title>
 <link rel="canonical" href="https://capdentalsatelite.com.mx/">
@@ -3394,7 +3391,6 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
     <img class="marca-logo" src="assets/img-9927559ef363.png" width="192" height="192" alt="" aria-hidden="true">
     <div class="marca">CAP Dental Satélite<small>Satélite, Querétaro</small></div>
     <nav class="topnav" aria-label="Secciones de la página"><a href="#servicios">Servicios</a><a href="#equipo">Doctores</a><a href="#horarios">Horarios</a><a href="#contacto">Cómo llegar</a></nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro"><svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
     <a class="btn wa chico" href="https://wa.me/524426384128" aria-label="Escríbenos por WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
       WhatsApp
@@ -5367,47 +5363,6 @@ function request(){
 addEventListener('scroll',request,{passive:true});
 addEventListener('resize',request);
 request();
-})();
-</script>
-<script>
-(function(){
-  var root=document.documentElement;
-  var toggle=document.getElementById('themeToggle');
-  var meta=document.querySelector('meta[name="color-scheme"]');
-  function paint(mode){
-    root.setAttribute('data-theme',mode);
-    root.style.colorScheme=mode==='oscuro'?'dark':'light';
-    root.style.background=mode==='oscuro'?'#060b22':'#ffffff';
-    if(toggle){
-      var oscuro=mode==='oscuro';
-      toggle.setAttribute('aria-pressed',oscuro?'true':'false');
-      toggle.setAttribute('aria-label',oscuro?'Cambiar a tema claro':'Cambiar a tema oscuro');
-      toggle.setAttribute('title',oscuro?'Cambiar a tema claro':'Cambiar a tema oscuro');
-    }
-    if(meta)meta.setAttribute('content',mode==='oscuro'?'dark':'light');
-  }
-  function setTheme(mode,save){
-    paint(mode);
-    if(save){try{localStorage.setItem('cap-dental-tema',mode);}catch(e){}}
-    /* El degradado de los titulares se midio con el tema anterior y
-       quedo en linea por palabra: se vuelven a partir ya con el tema
-       activo para que ningun titular se recorte en ningun tema. */
-    function resplit(){if(window.__capResplitH2)window.__capResplitH2();}
-    requestAnimationFrame(function(){requestAnimationFrame(resplit);});
-  }
-  paint(root.getAttribute('data-theme')==='oscuro'?'oscuro':'claro');
-  if(toggle){
-    toggle.addEventListener('click',function(){
-      setTheme(root.getAttribute('data-theme')==='oscuro'?'claro':'oscuro',true);
-    });
-  }
-  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-  if(mq&&mq.addEventListener){
-    mq.addEventListener('change',function(e){
-      var saved=null;try{saved=localStorage.getItem('cap-dental-tema');}catch(err){}
-      if(saved!=='claro'&&saved!=='oscuro')setTheme(e.matches?'oscuro':'claro',false);
-    });
-  }
 })();
 </script>
 <script>
