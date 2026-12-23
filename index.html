@@ -3431,33 +3431,24 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
 </style>
 </head>
 <body data-zone="claro">
+<div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span class="mq-festivo"><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div><div class="mq-group" aria-hidden="true"><span class="mq-festivo"><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div></div><div class="mq-static"><span class="mq-chip mq-festivo-chip">Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero. Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span><span class="mq-chip">Limpieza dental en promo todo diciembre: $800</span><span class="mq-chip">4.8 en Google · 91 reseñas</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a></div></div>
 <style>
-/* Aviso festivo en marquee, misma tecnica del ticker inferior
-   pero en direccion opuesta y a la misma velocidad real:
-   ticker 1290.5px/28s = 46.1px/s, aviso 1243.5px/27s = 46.1px/s
-   (medido en navegador, escritorio y movil). Dos mitades
-   identicas, loop exacto con translate3d(-50%) en reversa,
-   pausa al pasar el cursor, tocar o enfocar; con movimiento
-   reducido, texto fijo completo y legible. Se autorretira el
-   2 ene 2027 con el script siguiente. */
-.aviso-festivo{background:linear-gradient(120deg,#6d3391,#2b6ea3);color:#fff;overflow:hidden;position:relative;z-index:60}
-.aviso-festivo .aviso-track{display:flex;gap:0;width:max-content;max-width:none;padding:14px 0;font-weight:700;line-height:1.45;white-space:nowrap;will-change:transform;animation:avisoMarquee 27s linear infinite reverse;animation-play-state:running}
-.aviso-festivo .aviso-grupo{display:flex;align-items:center;padding-right:64px;flex:none}
-.aviso-festivo .aviso-suave{font-weight:600;color:#f3eafd}
-@keyframes avisoMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-.aviso-festivo:hover .aviso-track,.aviso-festivo:focus-within .aviso-track,.aviso-festivo:active .aviso-track,html.video-en-pantalla .aviso-festivo .aviso-track{animation-play-state:paused}
-.aviso-festivo .aviso-static{display:none}
-@media(prefers-reduced-motion:reduce){
-  .aviso-festivo .aviso-track{display:none}
-  .aviso-festivo .aviso-static{display:block;text-align:center;padding:14px 20px;font-weight:700;line-height:1.45}}
+/* Un solo ticker (23 dic): festivos y promo alternan en la misma
+   pista, una direccion y la velocidad del ticker de siempre
+   (~46px/s; la pista crecio, la duracion sube a 57s). El 2 ene
+   2027 el script retira solo el mensaje festivo y la duracion
+   vuelve a 28s, sin hueco: las dos mitades quedan identicas. */
+.marquee{--mq-dur:57s}
+.marquee .track{animation-duration:var(--mq-dur)}
+.marquee .mq-festivo{display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(167,90,214,.55),rgba(63,140,205,.55));
+  border:1px solid rgba(255,255,255,.35);font-weight:700}
+.marquee .mq-festivo strong{font-weight:900}
+.marquee .mq-sep{color:#ffd9f2;font-size:.85em}
+.mq-static .mq-festivo-chip{background:linear-gradient(120deg,rgba(167,90,214,.55),rgba(63,140,205,.55));border-color:rgba(255,255,255,.35)}
 </style>
-<div class="aviso-festivo" id="aviso-festivo" role="status" tabindex="0" aria-label="Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero. Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!">
-  <div class="aviso-track" aria-hidden="true"><div class="aviso-grupo"><span><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> <span class="aviso-suave">Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span></span></div><div class="aviso-grupo" aria-hidden="true"><span><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> <span class="aviso-suave">Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span></span></div></div>
-  <div class="aviso-static" aria-hidden="true"><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> <span class="aviso-suave">Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span></div>
-</div>
-<script>(function(){var a=document.getElementById('aviso-festivo');if(a&&new Date()>=new Date('2027-01-02T00:00:00-06:00'))a.remove();})();</script>
-
-<div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div><div class="mq-group" aria-hidden="true"><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div></div><div class="mq-static"><span class="mq-chip">Limpieza dental en promo todo diciembre: $800</span><span class="mq-chip">4.8 en Google · 91 reseñas</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a></div></div>
+<script>(function(){if(new Date()<new Date('2027-01-02T00:00:00-06:00'))return;document.querySelectorAll('.mq-festivo,.mq-festivo-chip,.mq-sep').forEach(function(e){e.remove();});var b=document.getElementById('marqueeBar');if(b)b.style.setProperty('--mq-dur','28s');})();</script>
 <div class="topbar">
   <div class="wrap">
     <img class="marca-logo" src="assets/img-9927559ef363.png" width="192" height="192" alt="" aria-hidden="true">
@@ -5491,7 +5482,7 @@ request();
           track.animate(
             [{transform:'translate3d(0,0,0)'},
              {transform:'translate3d(-50%,0,0)'}],
-            {duration:28000,delay:-5500,iterations:Infinity,easing:'linear'});
+            {duration:Math.round(track.scrollWidth/2/46.1*1000),delay:-5500,iterations:Infinity,easing:'linear'});
           var x1=x();
           setTimeout(function(){
             if(Math.abs(x()-x1)<1)bar.classList.add('mq-fija');
