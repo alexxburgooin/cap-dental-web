@@ -3431,9 +3431,26 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
 </style>
 </head>
 <body data-zone="claro">
-<div class="aviso-festivo" id="aviso-festivo" role="status" style="background:linear-gradient(120deg,#6d3391,#2b6ea3);color:#fff;text-align:center;padding:14px 20px;font-weight:700;line-height:1.45;position:relative;z-index:60">
-  <strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong>
-  <span style="font-weight:600;color:#f3eafd"> Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span>
+<style>
+/* Aviso festivo en marquee, misma tecnica del ticker inferior:
+   dos mitades identicas, loop exacto con translate3d(-50%),
+   pausa al pasar el cursor, tocar o enfocar; con movimiento
+   reducido, texto fijo completo y legible. Se autorretira el
+   2 ene 2027 con el script siguiente. */
+.aviso-festivo{background:linear-gradient(120deg,#6d3391,#2b6ea3);color:#fff;overflow:hidden;position:relative;z-index:60}
+.aviso-festivo .aviso-track{display:flex;gap:0;width:max-content;max-width:none;padding:14px 0;font-weight:700;line-height:1.45;white-space:nowrap;will-change:transform;animation:avisoMarquee 26s linear infinite;animation-play-state:running}
+.aviso-festivo .aviso-grupo{display:flex;align-items:center;padding-right:64px;flex:none}
+.aviso-festivo .aviso-suave{font-weight:600;color:#f3eafd}
+@keyframes avisoMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.aviso-festivo:hover .aviso-track,.aviso-festivo:focus-within .aviso-track,.aviso-festivo:active .aviso-track,html.video-en-pantalla .aviso-festivo .aviso-track{animation-play-state:paused}
+.aviso-festivo .aviso-static{display:none}
+@media(prefers-reduced-motion:reduce){
+  .aviso-festivo .aviso-track{display:none}
+  .aviso-festivo .aviso-static{display:block;text-align:center;padding:14px 20px;font-weight:700;line-height:1.45}}
+</style>
+<div class="aviso-festivo" id="aviso-festivo" role="status" tabindex="0" aria-label="Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero. Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!">
+  <div class="aviso-track" aria-hidden="true"><div class="aviso-grupo"><span><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> <span class="aviso-suave">Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span></span></div><div class="aviso-grupo" aria-hidden="true"><span><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> <span class="aviso-suave">Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span></span></div></div>
+  <div class="aviso-static" aria-hidden="true"><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> <span class="aviso-suave">Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span></div>
 </div>
 <script>(function(){var a=document.getElementById('aviso-festivo');if(a&&new Date()>=new Date('2027-01-02T00:00:00-06:00'))a.remove();})();</script>
 
