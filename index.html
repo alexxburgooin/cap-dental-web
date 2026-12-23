@@ -2889,8 +2889,6 @@ html[data-theme="oscuro"] .theme-toggle .icono-luna{opacity:1;
       el script la arranca con WAAPI y, si ni asi, deja los chips.
    2) Navegacion por anclas compacta en la topbar fija.
    3) Estado abierto/cerrado + direccion corta en el hero movil.
-   4) CTA persistente inferior tras el hero, con safe-area, que se
-      retira al llegar a contacto/footer para no taparlos.
    Fuente Clinica, islas del oscuro, boton redondo, hero compacto,
    precios y lightbox intactos. */
 
@@ -2980,30 +2978,8 @@ section[id],.horarios-panel[id]{scroll-margin-top:92px}
   html[data-theme="oscuro"] .hero-dir svg{color:var(--lila,#d3b8ff)}
 }
 
-/* --- CTA persistente inferior (movil, tras el hero) --- */
 .wa-flotante{display:none!important}
-.cta-barra{display:none}
-@media(max-width:819px){
-  .cta-barra{position:fixed;left:12px;right:12px;z-index:40;
-    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    display:flex;gap:10px;padding:10px;border-radius:22px;
-    background:rgba(255,255,255,.94);
-    border:1px solid rgba(20,33,61,.12);
-    box-shadow:0 18px 40px rgba(20,33,61,.24);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    animation:ctaBarraIn .35s cubic-bezier(.2,.7,.2,1) both}
-  .cta-barra[hidden]{display:none!important}
-  .cta-barra .btn{flex:1 1 0;justify-content:center;min-height:52px;
-    padding:12px 10px;font-size:1rem}
-  html[data-theme="oscuro"] .cta-barra{background:rgba(10,18,48,.94);
-    border-color:rgba(168,226,255,.28);
-    box-shadow:0 18px 40px rgba(0,0,0,.50)}
-  footer{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-}
-@keyframes ctaBarraIn{from{opacity:0;transform:translateY(16px)}
-  to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.cta-barra{animation:none}}
-@media print{.cta-barra,.topnav{display:none!important}}
+@media print{.topnav{display:none!important}}
 </style>
 
 <style>
@@ -3019,7 +2995,7 @@ section[id],.horarios-panel[id]{scroll-margin-top:92px}
       secciones ni contenido; escritorio intacto salvo blancos
       tactiles y boton de pausa, que tambien aplican ahi.
    Fuente Clinica, islas del oscuro, boton redondo, barra, anclas,
-   CTA persistente, precios, horarios y lightbox intactos. */
+   precios, horarios y lightbox intactos. */
 
 /* --- 1) Servicios: detalle sin sangria en movil --- */
 @media(max-width:899px){
@@ -3180,8 +3156,6 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
   html[data-theme="oscuro"] .hero-estado{background:rgba(18,30,70,.94)}
   .resenas-pause{background:rgba(255,255,255,.96)}
   html[data-theme="oscuro"] .resenas-pause{background:rgba(18,30,70,.94)}
-  .cta-barra{background:rgba(255,255,255,.98)}
-  html[data-theme="oscuro"] .cta-barra{background:rgba(10,18,48,.98)}
   html[data-theme="oscuro"] .eyebrow{background:rgba(40,54,106,.96)}
   /* El boton secundario oscuro ya es pastilla clara opaca: intacto */
   /* Sobre fondos oscuros o foto: un poco mas de cuerpo, mismo tono */
@@ -3227,7 +3201,6 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
   .cine-poster{box-shadow:0 14px 34px rgba(2,6,24,.42)}
   .cine-screen{box-shadow:0 14px 34px rgba(4,8,28,.42),0 0 0 1px rgba(255,255,255,.22)}
   .yolis-card{box-shadow:0 10px 26px rgba(4,8,28,.26),inset 0 1px 0 rgba(255,255,255,.18)}
-  .cta-barra{box-shadow:0 10px 26px rgba(20,33,61,.20)}
   .btn.wa{box-shadow:0 6px 16px rgba(31,170,85,.26)}
   .btn.maps{box-shadow:0 6px 16px rgba(124,63,160,.22)}
   .hero-logo-wrap .hero-logo{filter:drop-shadow(0 14px 18px rgba(62,42,128,.20))}
@@ -3245,7 +3218,6 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
   html[data-theme="oscuro"] #servicios .svc.featured.open{
     box-shadow:0 8px 22px rgba(0,0,0,.40),0 0 0 2px rgba(124,92,214,.55),
                inset 0 1px 0 #fff}
-  html[data-theme="oscuro"] .cta-barra{box-shadow:0 10px 26px rgba(0,0,0,.42)}
   html[data-theme="oscuro"] .btn.sec{box-shadow:0 6px 16px rgba(0,0,0,.34)}
 
   /* 5) Servicios abre en ~250ms, como el FAQ ya acelerado */
@@ -3332,42 +3304,6 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
 </style>
 
 <style>
-/* CTA persistente movil sin isla (22 dic): fuera el contenedor
-   blanco que tapaba texto; quedan solo los dos botones flotando
-   compactos, cada uno con su sombra suave. El contenedor es
-   transparente y no intercepta toques: el texto entre y alrededor
-   de los botones se ve y se puede tocar. Misma logica de siempre:
-   aparece tras el hero y se retira en contacto/footer, con
-   safe-area. Claro y oscuro; blancos tactiles de 48px. */
-@media(max-width:819px){
-  .cta-barra{
-    left:12px;right:12px;
-    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    justify-content:center;gap:10px;padding:0;
-    background:transparent;border:0;border-radius:0;
-    box-shadow:none;pointer-events:none}
-  html[data-theme="oscuro"] .cta-barra{
-    background:transparent;border:0;box-shadow:none}
-  .cta-barra .btn{
-    flex:0 1 auto;pointer-events:auto;
-    min-height:48px;padding:11px 20px;font-size:.98rem;
-    white-space:nowrap}
-  .cta-barra .btn.wa{box-shadow:0 8px 20px rgba(20,117,58,.32)}
-  .cta-barra .btn.sec{background:#fff;
-    box-shadow:0 8px 20px rgba(20,33,61,.18)}
-  html[data-theme="oscuro"] .cta-barra .btn.wa{
-    box-shadow:0 8px 20px rgba(0,0,0,.45)}
-  html[data-theme="oscuro"] .cta-barra .btn.sec{
-    box-shadow:0 8px 20px rgba(0,0,0,.45)}
-  .cta-barra .btn:focus-visible{
-    outline:3px solid #57b7ef;outline-offset:3px}
-  /* Sin isla, la barra es mas baja: menos aire al final */
-  footer{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-}
-@media(max-width:359px){
-  .cta-barra .btn{padding:11px 14px;font-size:.94rem}
-}
-
 /* Boton WhatsApp superior en movil (22 dic): pastilla verde con
    icono + "WhatsApp", igual que en escritorio, mas ancha y clara
    que el boton de tema, que se queda redondo chico de 44px a su
@@ -4487,7 +4423,6 @@ window.addEventListener('resize',queue);
   WhatsApp
 </a>
 
-<div class="cta-barra" id="ctaBarra" hidden><a class="btn wa" href="https://wa.me/524426384128"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>WhatsApp</a><a class="btn sec" href="https://maps.app.goo.gl/iEkYVGtvjtWUa6217?g_st=ic">Cómo llegar</a></div>
 
 <!-- Reseñas fijas 4.8 / 91 en este prototipo; sin llamada a Google Places ni llave en el cliente. -->
 
@@ -5476,7 +5411,7 @@ request();
 })();
 </script>
 <script>
-/* Barra superior verificada + hero movil + CTA persistente.
+/* Barra superior verificada + hero movil.
    Marquee: se mide el desplazamiento real de la pista en dos
    instantes; si no se movio y no hay movimiento reducido, se arranca
    con WAAPI y se vuelve a medir; si ni asi se mueve, quedan los
@@ -5544,34 +5479,6 @@ request();
       new MutationObserver(sync).observe(src,
         {attributes:true,childList:true,subtree:true,characterData:true});
     }
-  }
-  /* CTA persistente: aparece tras el hero y se retira en contacto
-     y footer para no taparlos. Solo movil (el CSS lo oculta fuera). */
-  var cta=document.getElementById('ctaBarra'),
-      header=document.querySelector('header'),
-      contacto=document.getElementById('contacto'),
-      footer=document.querySelector('footer');
-  if(cta&&header&&'IntersectionObserver' in window){
-    var heroVisible=true,endVisible=false;
-    var update=function(){
-      cta.hidden=!(!heroVisible&&!endVisible&&
-        matchMedia('(max-width: 819px)').matches);
-    };
-    new IntersectionObserver(function(es){
-      heroVisible=es[0].isIntersecting;update();
-    },{threshold:0}).observe(header);
-    var seen={};
-    var endIO=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.target===contacto)seen.contacto=e.isIntersecting;
-        if(e.target===footer)seen.footer=e.isIntersecting;
-      });
-      endVisible=!!(seen.contacto||seen.footer);update();
-    },{threshold:.05});
-    if(contacto)endIO.observe(contacto);
-    if(footer)endIO.observe(footer);
-    addEventListener('resize',update,{passive:true});
-    update();
   }
 })();
 </script>
