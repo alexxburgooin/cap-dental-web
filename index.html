@@ -3431,7 +3431,7 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
 </style>
 </head>
 <body data-zone="claro">
-<div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span class="mq-festivo"><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div><div class="mq-group" aria-hidden="true"><span class="mq-festivo"><strong>Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero.</strong> Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div></div><div class="mq-static"><span class="mq-chip mq-festivo-chip">Cerramos del 23 al 27 de diciembre y el 31 de diciembre y 1 de enero. Abrimos el 28, 29 y 30 de diciembre en horario normal. ¡Felices fiestas!</span><span class="mq-chip">Limpieza dental en promo todo diciembre: $800</span><span class="mq-chip">4.8 en Google · 91 reseñas</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a></div></div>
+<div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div><div class="mq-group" aria-hidden="true"><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>Limpieza dental en promo todo diciembre: $800</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span>4.8 en Google · 91 reseñas</span><span>Sin prisas y sin venderte de más</span></div></div><div class="mq-static"><span class="mq-chip mq-festivo-chip">Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>. Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-chip">Limpieza dental en promo todo diciembre: $800</span><span class="mq-chip">4.8 en Google · 91 reseñas</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a></div></div>
 <style>
 /* Un solo ticker (23 dic): festivos y promo alternan en la misma
    pista, una direccion y la velocidad del ticker de siempre
@@ -3441,13 +3441,15 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
    Festivos se distingue solo con tipografia (sin pastilla):
    lila claro en negrita sobre la franja oscura, legible en
    claro y oscuro, con separadores ✦ a ambos lados. */
-.marquee{--mq-dur:58s}
+.marquee{--mq-dur:59s}
 .marquee .track{animation-duration:var(--mq-dur)}
-.marquee .mq-festivo{color:#e2c6ff;font-weight:800;letter-spacing:.01em}
+.marquee .mq-festivo{font-family:"Bricolage Grotesque",Inter,sans-serif;color:#e2c6ff;font-weight:700;letter-spacing:.01em}
+.marquee .mq-festivo .mq-fecha{color:#fff;font-weight:800}
 .marquee .mq-festivo::before{content:"✦";color:#ffd9f2;font-size:.85em;margin-right:48px}
 .marquee .mq-festivo strong{font-weight:900;color:#f2e2ff}
 .marquee .mq-sep{color:#ffd9f2;font-size:.85em}
-.mq-static .mq-festivo-chip{background:none;border-color:transparent;color:#e2c6ff;font-weight:800;letter-spacing:.01em}
+.mq-static .mq-festivo-chip{background:none;border-color:transparent;font-family:"Bricolage Grotesque",Inter,sans-serif;color:#e2c6ff;font-weight:700;letter-spacing:.01em}
+.mq-static .mq-fecha{color:#fff;font-weight:800}
 </style>
 <script>(function(){if(new Date()<new Date('2027-01-02T00:00:00-06:00'))return;document.querySelectorAll('.mq-festivo,.mq-festivo-chip,.mq-sep').forEach(function(e){e.remove();});var b=document.getElementById('marqueeBar');if(b)b.style.setProperty('--mq-dur','28s');})();</script>
 <div class="topbar">
