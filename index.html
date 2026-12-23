@@ -3432,13 +3432,16 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
 </head>
 <body data-zone="claro">
 <style>
-/* Aviso festivo en marquee, misma tecnica del ticker inferior:
-   dos mitades identicas, loop exacto con translate3d(-50%),
+/* Aviso festivo en marquee, misma tecnica del ticker inferior
+   pero en direccion opuesta y a la misma velocidad real:
+   ticker 1290.5px/28s = 46.1px/s, aviso 1243.5px/27s = 46.1px/s
+   (medido en navegador, escritorio y movil). Dos mitades
+   identicas, loop exacto con translate3d(-50%) en reversa,
    pausa al pasar el cursor, tocar o enfocar; con movimiento
    reducido, texto fijo completo y legible. Se autorretira el
    2 ene 2027 con el script siguiente. */
 .aviso-festivo{background:linear-gradient(120deg,#6d3391,#2b6ea3);color:#fff;overflow:hidden;position:relative;z-index:60}
-.aviso-festivo .aviso-track{display:flex;gap:0;width:max-content;max-width:none;padding:14px 0;font-weight:700;line-height:1.45;white-space:nowrap;will-change:transform;animation:avisoMarquee 26s linear infinite;animation-play-state:running}
+.aviso-festivo .aviso-track{display:flex;gap:0;width:max-content;max-width:none;padding:14px 0;font-weight:700;line-height:1.45;white-space:nowrap;will-change:transform;animation:avisoMarquee 27s linear infinite reverse;animation-play-state:running}
 .aviso-festivo .aviso-grupo{display:flex;align-items:center;padding-right:64px;flex:none}
 .aviso-festivo .aviso-suave{font-weight:600;color:#f3eafd}
 @keyframes avisoMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
