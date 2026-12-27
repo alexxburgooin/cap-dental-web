@@ -3449,9 +3449,40 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
   #galeria .galeria figure.gal-video::before{right:auto;bottom:auto;left:12px;top:54px}
 }
 </style>
+<style>
+/* Ticker tablet (27 dic 2026): en iPad el respaldo estatico (movimiento
+   reducido o animacion que no arranca) envolvia los chips y partia el
+   mensaje de festivos en columnas. Ahora: marquee en una sola linea sin
+   encoger mensajes; estatico compacto con chips sin envolver y festivos
+   completos en su propio renglon, sin partir frases. */
+.marquee .mq-group>*{flex:none;white-space:nowrap}
+.marquee .mq-static .mq-chip{white-space:nowrap;flex:none}
+@media(min-width:700px){
+  .marquee .mq-static{gap:6px 8px;padding:8px 12px}
+  .marquee .mq-static .mq-chip{padding:6px 12px}
+  .marquee .mq-static .mq-festivo-chip{order:4;flex:1 1 100%;display:block;text-align:center;
+    padding:2px 4px;min-width:0;max-width:100%;box-sizing:border-box;font-size:clamp(.88rem,1.9vw,1rem);line-height:1.25}
+}
+
+/* Tablet 768-1024 (27 dic 2026): paridad con compu sin romper movil. */
+@media(min-width:820px) and (max-width:1024px){
+  .topbar .marca{white-space:nowrap;font-size:1rem}
+  .topbar .marca small{white-space:nowrap}
+  .topnav a{padding:8px 8px;font-size:.92rem}
+}
+@media(min-width:768px) and (max-width:899px){
+  .resenas-layout{grid-template-columns:minmax(250px,300px) 1fr;gap:32px}
+}
+@media(min-width:768px) and (max-width:899px) and (prefers-reduced-motion:reduce){
+  .resenas-layout{grid-template-columns:1fr}
+}
+@media(hover:none){
+  .marquee:hover .track,.resenas-marquee:hover .mq-track{animation-play-state:running}
+}
+</style>
 </head>
 <body data-zone="claro">
-<div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span>Limpieza en promo nov–dic: $800</span><span class="mq-sep" aria-hidden="true">✦</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>4.8 en Google · 91 reseñas</span></div><div class="mq-group" aria-hidden="true"><span>Limpieza en promo nov–dic: $800</span><span class="mq-sep" aria-hidden="true">✦</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>4.8 en Google · 91 reseñas</span></div></div><div class="mq-static"><span class="mq-chip">Limpieza en promo nov–dic: $800</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span class="mq-chip mq-festivo-chip">Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>. Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-chip">4.8 en Google · 91 reseñas</span></div></div>
+<div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span>Limpieza en promo nov–dic: $800</span><span class="mq-sep" aria-hidden="true">✦</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>4.8 en Google · 91 reseñas</span></div><div class="mq-group" aria-hidden="true"><span>Limpieza en promo nov–dic: $800</span><span class="mq-sep" aria-hidden="true">✦</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>4.8 en Google · 91 reseñas</span></div></div><div class="mq-static"><span class="mq-chip">Limpieza en promo nov–dic: $800</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span class="mq-chip mq-festivo-chip">Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.<br>Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-chip">4.8 en Google · 91 reseñas</span></div></div>
 <style>
 /* Un solo ticker (23 dic): festivos y promo alternan en la misma
    pista, una direccion y la velocidad del ticker de siempre
