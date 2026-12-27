@@ -188,8 +188,8 @@ footer p{margin:0 0 14px}
 @media(min-width:700px){.wa-flotante{display:none}}
 
 /* Opción C: foto de fondo a todo lo ancho (muestra) con capa clara */
-header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96) 0%,rgba(250,245,253,.88) 48%,rgba(246,238,251,.55) 100%),url('assets/img-055f23ee5a66.webp') center right/cover no-repeat;padding:72px 0 84px}
-@media(max-width:819px){header{background:linear-gradient(180deg,rgba(242,248,253,.95) 0%,rgba(250,245,253,.88) 55%,rgba(246,238,251,.72) 100%),url('assets/img-055f23ee5a66-720.webp') center/cover no-repeat}}
+header{position:relative;background:linear-gradient(100deg,rgba(242,248,253,.96) 0%,rgba(250,245,253,.88) 48%,rgba(246,238,251,.55) 100%),url('assets/img-055f23ee5a66.webp?v=wm3') center right/cover no-repeat;padding:72px 0 84px}
+@media(max-width:819px){header{background:linear-gradient(180deg,rgba(242,248,253,.95) 0%,rgba(250,245,253,.88) 55%,rgba(246,238,251,.72) 100%),url('assets/img-055f23ee5a66-720.webp?v=wm3') center/cover no-repeat}}
 .foto-hero{display:none}
 .hero{grid-template-areas:"logo" "texto"}
 .hero-logo{width:190px}
@@ -1590,9 +1590,9 @@ html[data-theme="oscuro"] .topbar{background:rgba(7,13,36,.88);
 html[data-theme="oscuro"] .marquee{background:linear-gradient(92deg,#0d1b45,#2c2158 55%,#0f4468);
   border-bottom:1px solid rgba(127,208,255,.16)}
 html[data-theme="oscuro"] .ticker{background:#0d1b45}
-html[data-theme="oscuro"] header{background:linear-gradient(100deg,rgba(7,13,36,.95) 0%,rgba(16,24,58,.88) 48%,rgba(43,28,92,.58) 100%),url('assets/img-055f23ee5a66.webp') center right/cover no-repeat}
+html[data-theme="oscuro"] header{background:linear-gradient(100deg,rgba(7,13,36,.95) 0%,rgba(16,24,58,.88) 48%,rgba(43,28,92,.58) 100%),url('assets/img-055f23ee5a66.webp?v=wm3') center right/cover no-repeat}
 @media(max-width:819px){
-  html[data-theme="oscuro"] header{background:linear-gradient(180deg,rgba(7,13,36,.94) 0%,rgba(16,24,58,.88) 55%,rgba(43,28,92,.72) 100%),url('assets/img-055f23ee5a66-720.webp') center/cover no-repeat}
+  html[data-theme="oscuro"] header{background:linear-gradient(180deg,rgba(7,13,36,.94) 0%,rgba(16,24,58,.88) 55%,rgba(43,28,92,.72) 100%),url('assets/img-055f23ee5a66-720.webp?v=wm3') center/cover no-repeat}
 }
 html[data-theme="oscuro"] .hero-logo-wrap::before{
   background:radial-gradient(circle at 38% 34%,rgba(127,208,255,.78),rgba(156,92,214,.48) 52%,transparent 72%)}
@@ -3387,6 +3387,68 @@ footer a:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px;
  .promo-cta{font-size:1.05rem;margin-top:14px}
 }
 </style>
+<style>
+/* Protección de fotos y videos : fotos de
+   doctores y galería llevan la marca CAP quemada en el archivo,
+   esquina inferior derecha mas una segunda tenue en diagonal al
+   centro; en los 4 videos (3 del Dr. Guillermo y el recorrido,
+   con sus posters) la de la esquina va arriba a la izquierda
+   para no tapar subtitulos ni controles, y la tenue del centro
+   queda igual (en el recorrido va a la mitad de opacidad y la
+   esquina con sombra mas fuerte para fondos blancos).
+   Sin metadatos; esto solo suma fricción contra
+   arrastrar/guardar. No bloquea tap, lightbox ni reproduccion. */
+#equipo .doc-photo-inner img,
+#galeria .galeria figure img,
+#galeria .gal-open,
+.gal-lightbox .lb-frame img,
+#recorrido,
+#cineVideo{
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+/* Misma marca como overlay visible en pantalla, integrada sin
+   pastilla: logo y letras en blanco puro semitransparente con
+   sombra sutil, legibles en fondos claros y oscuros (la quemada
+   en el archivo protege la descarga y se ve completa en el
+   lightbox; en las tarjetas el recorte o la ficha pueden tapar
+   la esquina). En la tarjeta del video del recorrido el recorte
+   es horizontal y la esquina quemada queda fuera, asi que el
+   overlay tambien va arriba a la izquierda, bajo la pastilla
+   "Video", igual que en el archivo. */
+#equipo .doc-photo-clip::after,
+#galeria .galeria figure::before{
+  content:"CAP Dental";
+  position:absolute;z-index:3;pointer-events:none;
+  display:flex;align-items:center;height:21px;
+  padding:0 2px 0 27px;
+  background:url('assets/logo-cap-blanco.png') left center/20px auto no-repeat;
+  color:rgba(255,255,255,.92);font-weight:700;font-size:.72rem;letter-spacing:.02em;
+  /* Sombra reforzada: la marca blanca se lee sobre fondos blancos */
+  text-shadow:0 1px 4px rgba(8,16,38,.62),0 0 10px rgba(8,16,38,.38);
+  filter:drop-shadow(0 1px 3px rgba(8,16,38,.55));
+}
+#equipo .doc-photo-clip::after{bottom:16px;right:16px}
+@media(max-width:859px){
+  /* En movil la ficha blanca se encima 34px sobre la foto (24px
+     sobre el recorte): la marca sube para verse completa, sin
+     quedar cortada por la tarjeta */
+  #equipo .doc-photo-clip::after{bottom:40px}
+}
+@media(min-width:820px){
+  /* La ficha se encima sobre la foto: la marca se corre hacia adentro */
+  #equipo .doc-photo-clip::after{right:76px}
+  #equipo .doc-row.rev .doc-photo-clip::after{right:auto;left:76px}
+}
+#galeria .galeria figure::before{right:14px;bottom:56px}
+#galeria .galeria figure.gal-video::before{right:auto;bottom:auto;left:16px;top:64px}
+@media(max-width:699px){
+  #galeria .galeria figure::before{right:10px;bottom:48px;height:19px;padding-left:24px;background-size:17px auto;font-size:.66rem}
+  #galeria .galeria figure.gal-video::before{right:auto;bottom:auto;left:12px;top:54px}
+}
+</style>
 </head>
 <body data-zone="claro">
 <div class="marquee" id="marqueeBar"><div class="track" id="marqueeTrack"><div class="mq-group"><span>Limpieza en promo nov–dic: $800</span><span class="mq-sep" aria-hidden="true">✦</span><a class="mq-cta" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>4.8 en Google · 91 reseñas</span></div><div class="mq-group" aria-hidden="true"><span>Limpieza en promo nov–dic: $800</span><span class="mq-sep" aria-hidden="true">✦</span><a class="mq-cta" href="https://wa.me/524426384128" tabindex="-1" aria-hidden="true">Agenda por WhatsApp</a><span class="mq-festivo"><strong>Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>.</strong> Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-sep" aria-hidden="true">✦</span><span>4.8 en Google · 91 reseñas</span></div></div><div class="mq-static"><span class="mq-chip">Limpieza en promo nov–dic: $800</span><a class="mq-chip" href="https://wa.me/524426384128">Agenda por WhatsApp</a><span class="mq-chip mq-festivo-chip">Cerramos del <b class="mq-fecha">23 al 27 de diciembre</b> y el <b class="mq-fecha">31 de diciembre y 1 de enero</b>. Abrimos el <b class="mq-fecha">28, 29 y 30 de diciembre</b> en horario normal. ¡Felices fiestas!</span><span class="mq-chip">4.8 en Google · 91 reseñas</span></div></div>
@@ -3699,7 +3761,7 @@ var nota=sec.querySelector('.svc-nota');if(nota)io.observe(nota);})();
 </script>
 
 <section class="full-photo" aria-label="Atención en CAP Dental Satélite">
-  <img src="assets/img-055f23ee5a66.webp" srcset="assets/img-055f23ee5a66-720.webp 720w, assets/img-055f23ee5a66.webp 1440w" sizes="100vw" width="1440" height="810" alt="Cubículo de atención de CAP Dental Satélite, con el sillón listo" loading="lazy" data-parallax>
+  <img src="assets/img-055f23ee5a66.webp?v=wm3" srcset="assets/img-055f23ee5a66-720.webp?v=wm3 720w, assets/img-055f23ee5a66.webp?v=wm3 1440w" sizes="100vw" width="1440" height="810" alt="Cubículo de atención de CAP Dental Satélite, con el sillón listo" loading="lazy" data-parallax>
   <div class="wrap">
     <p class="kicker">CAP Dental Satélite</p>
     <h2>Sin prisas y <em>sin venderte de más.</em></h2>
@@ -3718,7 +3780,7 @@ var nota=sec.querySelector('.svc-nota');if(nota)io.observe(nota);})();
         <div class="doc-photo-wrap">
           <div class="doc-photo">
             <div class="doc-photo-clip">
-              <div class="doc-photo-inner" data-doc-parallax><img src="assets/img-f648b0412b9c.jpg" srcset="assets/img-f648b0412b9c-320.jpg 320w, assets/img-f648b0412b9c-480.jpg 480w, assets/img-f648b0412b9c.jpg 600w" sizes="(max-width:819px) 92vw, 480px" width="600" height="600" alt="Dr. Guillermo Burgoin Muñoz" loading="lazy" style="object-position:57% 26%"></div>
+              <div class="doc-photo-inner" data-doc-parallax><img src="assets/img-f648b0412b9c.jpg?v=wm3" srcset="assets/img-f648b0412b9c-320.jpg?v=wm3 320w, assets/img-f648b0412b9c-480.jpg?v=wm3 480w, assets/img-f648b0412b9c.jpg?v=wm3 600w" sizes="(max-width:819px) 92vw, 480px" width="600" height="600" alt="Dr. Guillermo Burgoin Muñoz" loading="lazy" style="object-position:57% 26%"></div>
             </div>
             <span class="doc-photo-num" aria-hidden="true">01</span>
           </div>
@@ -3738,7 +3800,7 @@ var nota=sec.querySelector('.svc-nota');if(nota)io.observe(nota);})();
         <div class="doc-photo-wrap">
           <div class="doc-photo">
             <div class="doc-photo-clip">
-              <div class="doc-photo-inner" data-doc-parallax><img src="assets/img-86a515835c35.jpg" srcset="assets/img-86a515835c35-320.jpg 320w, assets/img-86a515835c35-480.jpg 480w, assets/img-86a515835c35.jpg 600w" sizes="(max-width:819px) 92vw, 480px" width="600" height="600" alt="Dra. Alejandra Vargas Barragán" loading="lazy" style="object-position:43% 26%"></div>
+              <div class="doc-photo-inner" data-doc-parallax><img src="assets/img-86a515835c35.jpg?v=wm3" srcset="assets/img-86a515835c35-320.jpg?v=wm3 320w, assets/img-86a515835c35-480.jpg?v=wm3 480w, assets/img-86a515835c35.jpg?v=wm3 600w" sizes="(max-width:819px) 92vw, 480px" width="600" height="600" alt="Dra. Alejandra Vargas Barragán" loading="lazy" style="object-position:43% 26%"></div>
             </div>
             <span class="doc-photo-num" aria-hidden="true">02</span>
           </div>
@@ -3757,7 +3819,7 @@ var nota=sec.querySelector('.svc-nota');if(nota)io.observe(nota);})();
         <div class="doc-photo-wrap">
           <div class="doc-photo">
             <div class="doc-photo-clip">
-              <div class="doc-photo-inner" data-doc-parallax><img src="assets/img-8f4476b06940.jpg" srcset="assets/img-8f4476b06940-320.jpg 320w, assets/img-8f4476b06940-480.jpg 480w, assets/img-8f4476b06940.jpg 600w" sizes="(max-width:819px) 92vw, 480px" width="600" height="600" alt="Dra. Thelma Abigail Dominguez Dolores" loading="lazy" style="object-position:60% 26%"></div>
+              <div class="doc-photo-inner" data-doc-parallax><img src="assets/img-8f4476b06940.jpg?v=wm3" srcset="assets/img-8f4476b06940-320.jpg?v=wm3 320w, assets/img-8f4476b06940-480.jpg?v=wm3 480w, assets/img-8f4476b06940.jpg?v=wm3 600w" sizes="(max-width:819px) 92vw, 480px" width="600" height="600" alt="Dra. Thelma Abigail Dominguez Dolores" loading="lazy" style="object-position:60% 26%"></div>
             </div>
             <span class="doc-photo-num" aria-hidden="true">03</span>
           </div>
@@ -3783,12 +3845,12 @@ var nota=sec.querySelector('.svc-nota');if(nota)io.observe(nota);})();
     <p class="intro">Fotos y video del consultorio.</p>
     <p class="gal-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6M11 8v6M8 11h6"/></svg>Toca una foto para ampliarla.</p>
     <div class="galeria">
-      <figure><img src="assets/img-78f2aff62ce3.webp" srcset="assets/img-78f2aff62ce3-480.webp 480w, assets/img-78f2aff62ce3.webp 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="506" alt="Dra. Alejandra atendiendo a un paciente en CAP Dental Satélite" loading="lazy" style="object-position:42% 45%"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">01</span>Endodoncia con la Dra. Alejandra</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Endodoncia con la Dra. Alejandra"><span class="sr-only">Ampliar foto: Endodoncia con la Dra. Alejandra</span></button></figure>
-      <figure><img src="assets/img-ae340f1bf940.webp" srcset="assets/img-ae340f1bf940-480.webp 480w, assets/img-ae340f1bf940.webp 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="761" alt="Cubículo con sillón dental en CAP Dental Satélite" loading="lazy"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">02</span>Cubículos</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Cubículos"><span class="sr-only">Ampliar foto: Cubículos</span></button></figure>
-      <figure><img src="assets/img-cad9bddecea7.webp" srcset="assets/img-cad9bddecea7-480.webp 480w, assets/img-cad9bddecea7.webp 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="1599" alt="Paciente junto al Dr. Guillermo en CAP Dental Satélite" loading="lazy" style="object-position:50% 22%"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">03</span>En consulta</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: En consulta"><span class="sr-only">Ampliar foto: En consulta</span></button></figure>
-      <figure class="gal-video"><video id="recorrido" src="assets/recorrido-consultorio.mp4" poster="assets/recorrido-consultorio-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Video recorriendo un cubículo de CAP Dental Satélite"></video><span class="gal-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.15 1.15 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8z"/></svg>Video</span><figcaption><span class="gal-num">04</span>Recorre el consultorio</figcaption></figure>
-      <figure><img src="assets/img-055f23ee5a66.webp" srcset="assets/img-055f23ee5a66-720.webp 720w, assets/img-055f23ee5a66.webp 1440w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="1440" height="810" alt="Sillón dental de CAP Dental Satélite" loading="lazy" style="object-position:50% 42%"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">05</span>Sillón dental</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Sillón dental"><span class="sr-only">Ampliar foto: Sillón dental</span></button></figure>
-      <figure><img src="assets/img-1a89bd6c9270.webp" srcset="assets/img-1a89bd6c9270-480.webp 480w, assets/img-1a89bd6c9270.webp 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="657" alt="Equipo de endodoncia de CAP Dental Satélite" loading="lazy"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">06</span>Equipo de endodoncia</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Equipo de endodoncia"><span class="sr-only">Ampliar foto: Equipo de endodoncia</span></button></figure>
+      <figure><img src="assets/img-78f2aff62ce3.webp?v=wm3" srcset="assets/img-78f2aff62ce3-480.webp?v=wm3 480w, assets/img-78f2aff62ce3.webp?v=wm3 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="506" alt="Dra. Alejandra atendiendo a un paciente en CAP Dental Satélite" loading="lazy" style="object-position:42% 45%"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">01</span>Endodoncia con la Dra. Alejandra</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Endodoncia con la Dra. Alejandra"><span class="sr-only">Ampliar foto: Endodoncia con la Dra. Alejandra</span></button></figure>
+      <figure><img src="assets/img-ae340f1bf940.webp?v=wm3" srcset="assets/img-ae340f1bf940-480.webp?v=wm3 480w, assets/img-ae340f1bf940.webp?v=wm3 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="761" alt="Cubículo con sillón dental en CAP Dental Satélite" loading="lazy"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">02</span>Cubículos</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Cubículos"><span class="sr-only">Ampliar foto: Cubículos</span></button></figure>
+      <figure><img src="assets/img-cad9bddecea7.webp?v=wm3" srcset="assets/img-cad9bddecea7-480.webp?v=wm3 480w, assets/img-cad9bddecea7.webp?v=wm3 720w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="720" height="1279" alt="Paciente junto al Dr. Guillermo en CAP Dental Satélite" loading="lazy" style="object-position:50% 22%"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">03</span>En consulta</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: En consulta"><span class="sr-only">Ampliar foto: En consulta</span></button></figure>
+      <figure class="gal-video"><video id="recorrido" controlsList="nodownload" src="assets/recorrido-consultorio.mp4?v=wm4" poster="assets/recorrido-consultorio-poster.jpg?v=wm4" width="720" height="1280" muted loop playsinline preload="none" aria-label="Video recorriendo un cubículo de CAP Dental Satélite"></video><span class="gal-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.15 1.15 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8z"/></svg>Video</span><figcaption><span class="gal-num">04</span>Recorre el consultorio</figcaption></figure>
+      <figure><img src="assets/img-055f23ee5a66.webp?v=wm3" srcset="assets/img-055f23ee5a66-720.webp?v=wm3 720w, assets/img-055f23ee5a66.webp?v=wm3 1440w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="1440" height="810" alt="Sillón dental de CAP Dental Satélite" loading="lazy" style="object-position:50% 42%"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">05</span>Sillón dental</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Sillón dental"><span class="sr-only">Ampliar foto: Sillón dental</span></button></figure>
+      <figure><img src="assets/img-1a89bd6c9270.webp?v=wm3" srcset="assets/img-1a89bd6c9270-480.webp?v=wm3 480w, assets/img-1a89bd6c9270.webp?v=wm3 900w" sizes="(max-width:699px) 46vw, (max-width:899px) 46vw, 380px" width="900" height="657" alt="Equipo de endodoncia de CAP Dental Satélite" loading="lazy"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><figcaption><span class="gal-num">06</span>Equipo de endodoncia</figcaption><button class="gal-open" type="button" aria-label="Ampliar foto: Equipo de endodoncia"><span class="sr-only">Ampliar foto: Equipo de endodoncia</span></button></figure>
     </div>
   </div>
   <dialog class="gal-lightbox" id="galLightbox" aria-label="Foto ampliada de la galería de CAP Dental">
@@ -3873,14 +3935,14 @@ io.observe(sec);}else{prefetchAll();}
     <p class="intro">El Dr. Guillermo explica temas comunes en videos de un minuto, con subtítulos.</p>
     <div class="cine" id="cineGuillermo">
       <div class="cine-ambient" aria-hidden="true">
-        <img class="on" src="assets/img-a4a9323aae7c.jpg" alt="" loading="lazy" decoding="async">
-        <img src="assets/img-a4a9323aae7c.jpg" alt="" loading="lazy" decoding="async">
+        <img class="on" src="assets/img-a4a9323aae7c.jpg?v=wm2" alt="" loading="lazy" decoding="async">
+        <img src="assets/img-a4a9323aae7c.jpg?v=wm2" alt="" loading="lazy" decoding="async">
       </div>
       <div class="cine-grid">
         <div class="cine-screen-wrap">
           <div class="cine-screen" id="cineScreen">
-            <video id="cineVideo" controls playsinline preload="none" crossorigin="anonymous" poster="assets/img-a4a9323aae7c.jpg" aria-label="Video: ¿Cepillar tus dientes es suficiente?">
-              <source src="videos/dr-guillermo-hilo-dental-web.mp4" type="video/mp4">
+            <video id="cineVideo" controls controlsList="nodownload" playsinline preload="none" crossorigin="anonymous" poster="assets/img-a4a9323aae7c.jpg?v=wm2" aria-label="Video: ¿Cepillar tus dientes es suficiente?">
+              <source src="videos/dr-guillermo-hilo-dental-web.mp4?v=wm2" type="video/mp4">
               <track kind="subtitles" src="videos/dr-guillermo-hilo-dental.vtt" srclang="es" label="Español" default>
             </video>
             <button class="cine-play" id="cinePlay" type="button" aria-label="Reproducir video">
@@ -3903,10 +3965,10 @@ io.observe(sec);}else{prefetchAll();}
               data-num="01" data-duration="0:51"
               data-title="¿Cepillar tus dientes es suficiente?"
               data-desc="Por qué el hilo dental llega a donde el cepillo no puede."
-              data-poster="assets/img-a4a9323aae7c.jpg"
-              data-src="videos/dr-guillermo-hilo-dental-web.mp4"
+              data-poster="assets/img-a4a9323aae7c.jpg?v=wm2"
+              data-src="videos/dr-guillermo-hilo-dental-web.mp4?v=wm2"
               data-track="videos/dr-guillermo-hilo-dental.vtt">
-              <img class="thumb" src="assets/img-a4a9323aae7c.jpg" alt="" loading="lazy">
+              <img class="thumb" src="assets/img-a4a9323aae7c.jpg?v=wm2" alt="" loading="lazy">
               <span>
                 <span class="cap-num">Capítulo 01</span>
                 <span class="cap-title">¿Cepillar tus dientes es suficiente?</span>
@@ -3919,10 +3981,10 @@ io.observe(sec);}else{prefetchAll();}
               data-num="02" data-duration="1:02"
               data-title="¿Te duele o te truena la mandíbula?"
               data-desc="Qué es el bruxismo, por qué pasa y cómo lo tratamos."
-              data-poster="assets/img-217850cd9f54.jpg"
-              data-src="videos/dr-guillermo-bruxismo-web.mp4"
+              data-poster="assets/img-217850cd9f54.jpg?v=wm2"
+              data-src="videos/dr-guillermo-bruxismo-web.mp4?v=wm2"
               data-track="videos/dr-guillermo-bruxismo.vtt">
-              <img class="thumb" src="assets/img-217850cd9f54.jpg" alt="" loading="lazy">
+              <img class="thumb" src="assets/img-217850cd9f54.jpg?v=wm2" alt="" loading="lazy">
               <span>
                 <span class="cap-num">Capítulo 02</span>
                 <span class="cap-title">¿Te duele o te truena la mandíbula?</span>
@@ -3935,10 +3997,10 @@ io.observe(sec);}else{prefetchAll();}
               data-num="03" data-duration="1:10"
               data-title="¿Te sangran las encías al cepillarte?"
               data-desc="La gingivitis no duele, pero es peligrosa si se deja avanzar."
-              data-poster="assets/img-6ab52281112a.jpg"
-              data-src="videos/dr-guillermo-gingivitis-web.mp4"
+              data-poster="assets/img-6ab52281112a.jpg?v=wm2"
+              data-src="videos/dr-guillermo-gingivitis-web.mp4?v=wm2"
               data-track="videos/dr-guillermo-gingivitis.vtt">
-              <img class="thumb" src="assets/img-6ab52281112a.jpg" alt="" loading="lazy">
+              <img class="thumb" src="assets/img-6ab52281112a.jpg?v=wm2" alt="" loading="lazy">
               <span>
                 <span class="cap-num">Capítulo 03</span>
                 <span class="cap-title">¿Te sangran las encías al cepillarte?</span>
@@ -5529,6 +5591,19 @@ request();
       }));
     } catch (e) { /* caché opcional */ }
   }).catch(function () { /* fallback: quedan el contador y las 4 reseñas fijas */ });
+})();
+</script>
+<script>
+/* Fricción anti-descarga en fotos de doctores, galería, lightbox y
+   los videos: sin arrastre ni menú contextual. El tap/clic que abre
+   el lightbox y la reproduccion de los videos quedan intactos. */
+(function(){
+  var sel='#equipo .doc-photo-inner img,#galeria .galeria figure img,#galeria .gal-open,.gal-lightbox .lb-frame img,#recorrido,#cineVideo';
+  document.querySelectorAll(sel).forEach(function(el){
+    if(el.tagName==='IMG')el.setAttribute('draggable','false');
+    el.addEventListener('dragstart',function(e){e.preventDefault();});
+    el.addEventListener('contextmenu',function(e){e.preventDefault();});
+  });
 })();
 </script>
 </body>
